@@ -172,7 +172,6 @@ canvas{
   height:auto;
   display:block;
   image-rendering: pixelated;
-  /* Prevent gestures/scroll while playing */
   touch-action: none;
 }
 

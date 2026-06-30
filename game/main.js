@@ -253,7 +253,7 @@
   function spawnSpike() {
     const baseX = 900 + 40;
     const hMin = 16;
-    const hMax = 100;
+    const hMax = 90;
 
     const k = state.difficulty;
     const spikeH = hMin + (hMax - hMin) * Math.min(1, 0.25 + k * 0.75) + Math.random() * (10 + 20 * k);
@@ -478,7 +478,6 @@
   hideOverlay();
   resetSpawner();
 
-  // Init personal best UI from localStorage
   if (personalBestEl) personalBestEl.textContent = `Your high score: ${state.best}`;
 
   draw();
