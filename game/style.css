@@ -209,6 +209,9 @@ canvas{
 .overlayText{margin-top:10px; color:rgba(182,189,219,.95); line-height:1.6; font-size:14px}
 .overlayHint{margin-top:12px; color:rgba(242,244,255,.92); font-size:13px}
 
+.personalBest{margin-top:12px; color:rgba(242,244,255,.92); font-size:13px; font-family: var(--sans); font-weight: 600}
+
+
 .toast{
   position:absolute;
   left:16px;

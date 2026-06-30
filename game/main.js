@@ -15,6 +15,8 @@
   const btnRestart = document.getElementById('btnRestart');
   const btnMute = document.getElementById('btnMute');
 
+  const personalBestEl = document.getElementById('personalBest');
+
 
   // One keyyyyy
   const KEY_CODE = 'Space';
@@ -42,6 +44,8 @@
 
     best: Number(localStorage.getItem('onekey_best') || 0),
     score: 0,
+
+    personalBestName: 'You',
 
     down: false,
     justPressed: false,
@@ -275,9 +279,19 @@
     state.dead = true;
     state.running = false;
 
-    state.best = Math.max(state.best, Math.floor(state.score));
+    const currentScore = Math.floor(state.score);
+    const prevBest = state.best;
+    const nextBest = Math.max(prevBest, currentScore);
+
+    state.best = nextBest;
     localStorage.setItem('onekey_best', String(state.best));
+
     if (pillBest) pillBest.textContent = `Best: ${state.best}`;
+
+    if (personalBestEl) {
+      personalBestEl.textContent = `Your high score: ${state.best}`;
+    }
+
 
     addParticles(state.x, state.y);
 
@@ -463,6 +477,9 @@
   state.y = state.groundY;
   hideOverlay();
   resetSpawner();
+
+  // Init personal best UI from localStorage
+  if (personalBestEl) personalBestEl.textContent = `Your high score: ${state.best}`;
 
   draw();
   requestAnimationFrame(loop);
